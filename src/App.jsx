@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider } from './contexts/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
+import ErrorBoundary from './components/ErrorBoundary'
 import Auth from './pages/Auth'
 import Today from './pages/Today'
 import History from './pages/History'
@@ -10,6 +11,7 @@ import Stats from './pages/Stats'
 
 export default function App() {
   return (
+    <ErrorBoundary>
     <AuthProvider>
       <BrowserRouter>
         <Routes>
@@ -61,5 +63,6 @@ export default function App() {
         }}
       />
     </AuthProvider>
+    </ErrorBoundary>
   )
 }
